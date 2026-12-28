@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap");
+:root { font-family: "IBM Plex Sans", system-ui, sans-serif; color: #14213d; background: #f7f9fc;
+        font-variant-numeric: tabular-nums; }
+body { margin: 0; }
+main { max-width: 900px; margin: auto; padding: 24px 16px; }
+h1 { font-size: 2rem; line-height: 1.2; }
+h2 { font-size: 1.15rem; margin-top: 32px; }
+nav, .row { display: flex; gap: 8px; flex-wrap: wrap; }
+nav { border-bottom: 2px solid #14213d; margin-bottom: 24px; }
+input, select, button { font: inherit; padding: 9px 12px; border: 1px solid #9aa8c0; border-radius: 4px; background: #fff; color: inherit; }
+button { background: #14213d; color: #fff; border-color: #14213d; cursor: pointer; }
+button.plain, .tab { background: transparent; color: #14213d; }
+.tab { border: 0; border-radius: 0; }
+.tab.active { background: #14213d; color: #fff; }
+.out { margin-left: auto; }
+.login { max-width: 380px; display: grid; gap: 12px; padding-top: 12vh; }
+dl { display: flex; flex-wrap: wrap; gap: 32px; }
+dt { font-size: .85rem; color: #52607a; }
+dd { margin: 4px 0 0; font-size: 1.4rem; font-weight: 600; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid #d5dce8; }
+.error { color: #b42318; }
+footer { margin-top: 40px; font-size: .85rem; color: #52607a; }
+.gain { color: #15803d; }

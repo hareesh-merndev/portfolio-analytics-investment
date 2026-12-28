@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Node and React
+node_modules/
+dist/
+*.log
+
+# data and generated files
+data/*.csv
+reports/*.csv
+update_log.txt
+
+# Power BI and system files
+*.pbix
+.vscode/
+Thumbs.db
+desktop.ini
