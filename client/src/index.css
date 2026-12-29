@@ -15,7 +15,8 @@ body::before {
     radial-gradient(50% 40% at 80% 5%, rgba(20,184,166,.32), transparent 70%),
     radial-gradient(60% 50% at 60% 100%, rgba(190,60,160,.18), transparent 70%);
 }
-main { max-width: 960px; margin: auto; padding: 28px 16px 40px; }
+main { width: 100%; box-sizing: border-box; margin: 0; padding: 24px clamp(16px, 4vw, 56px) 40px; }
+#root { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; text-align: left; }
 h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; line-height: 1.15; }
 h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin: 0;
      background: linear-gradient(90deg, var(--teal), var(--violet), #f0abfc);
@@ -70,3 +71,7 @@ footer { margin-top: 48px; font-size: .85rem; color: var(--soft); text-align: ce
 .login form { display: grid; gap: 14px; padding: 24px; background: var(--panel);
               border: 1px solid var(--line); border-radius: 22px; backdrop-filter: blur(14px); }
 button:disabled { opacity: .6; cursor: wait; }
+header { margin-bottom: 18px; }
+header h1 { font-size: 2.6rem; display: inline-block; }
+header p { margin: 0; }
+.login { max-width: 420px; margin: 0 auto; }

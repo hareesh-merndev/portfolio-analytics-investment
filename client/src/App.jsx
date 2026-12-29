@@ -328,6 +328,10 @@ export default function App() {
 
   return (
     <main>
+      <header>
+        <h1>FinAura</h1>
+        <p>Smart portfolio risk, return and investment analytics</p>
+      </header>
       <nav>
         {["Stocks", "Portfolios", "SIP", "Trade"].map((t) => (
           <button key={t} className={tab === t ? "tab active" : "tab"} onClick={() => setTab(t)}>{t}</button>
