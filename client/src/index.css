@@ -116,6 +116,33 @@ dl.figures { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 1
   background: none; border: 0; border-radius: 0; overflow: visible; }
 dl.figures > div { padding: 0; background: none; }
 
+/* SIP page: settings on the left, results in one panel on the right.
+   It only restyles what Sip.jsx draws. If that layout is not found, the page keeps the simple style above. */
+@media (min-width: 1001px) {
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) {
+    position: relative; isolation: isolate; min-height: 548px; padding: 22px 26px 24px 366px; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"])::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 0 0 340px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > h2:first-child {
+    position: absolute; z-index: 1; top: 20px; left: 22px; font-size: 1.15rem; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > :has(> label + label input[type="number"], > div + div input[type="number"]) {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 320px; margin: 0; padding: 64px 22px 20px;
+    display: flex; flex-flow: column nowrap; align-items: stretch; justify-content: flex-start; gap: 16px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > :has(> label + label input[type="number"], > div + div input[type="number"]) > * { display: block; width: 100%; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > :has(> label + label input[type="number"], > div + div input[type="number"]) input {
+    display: block; width: 100%; margin-top: 6px; font-size: 1.05rem; font-weight: 700; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > h2 { margin: 0 0 16px; font-size: 1.15rem; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > dl ~ h2 { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > dl {
+    gap: 18px 24px; margin: 18px 0 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > dl > div { padding: 0; background: none; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > dl dd { font-size: 1.75rem; line-height: 1.25; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > select { width: 320px; }
+  main > section:not(:has(.panel)):has(> * > label + label input[type="number"], > * > div + div input[type="number"]) > dl ~ p { margin: 28px 0 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+}
+
 /* Tables */
 .scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .panel .scroll { border: 0; border-radius: 0; background: none; }
@@ -169,6 +196,8 @@ footer { margin-top: 28px; font-size: .85rem; color: var(--soft); }
   .panel { padding: 16px; }
   .company { width: 100%; }
   dl.figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  dl:not(.figures) > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  main > section:not(:has(.panel)) .row label:has(input[type="number"]), .row label input[type="number"] { width: 100%; }
 }
 @media (max-width: 460px) {
   .brand-box .brand { display: none; }
