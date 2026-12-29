@@ -21,7 +21,7 @@ async function call(url, { token, body } = {}) {
 
 const pct = (v) => (v == null ? "–" : `${(v * 100).toFixed(1)}%`);
 const inr = (v) => `₹${Math.round(v).toLocaleString("en-IN")}`;
-const COLORS = ["#1d4ed8", "#b45309", "#15803d", "#7e22ce", "#475569"];
+const COLORS = ["#5eead4", "#a78bfa", "#fcd34d", "#fb7185", "#7dd3fc"];
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState("");
@@ -124,7 +124,7 @@ const Chart = ({ data }) => (
       <XAxis dataKey="date" minTickGap={60} />
       <YAxis domain={["auto", "auto"]} width={45} />
       <Tooltip />
-      <Line dataKey="growth" stroke="#1d4ed8" dot={false} strokeWidth={2} />
+      <Line dataKey="growth" stroke="#5eead4" dot={false} strokeWidth={2} />
     </LineChart>
   </ResponsiveContainer>
 );
@@ -178,8 +178,8 @@ function Portfolios() {
           <YAxis width={45} tickFormatter={(v) => `${Math.round(v * 100)}%`} />
           <Tooltip formatter={pct} />
           <Legend />
-          <Bar dataKey="cagr" name="Yearly growth" fill="#1d4ed8" />
-          <Bar dataKey="volatility" name="Volatility" fill="#b45309" />
+          <Bar dataKey="cagr" name="Yearly growth" fill="#5eead4" />
+          <Bar dataKey="volatility" name="Volatility" fill="#a78bfa" />
         </BarChart>
       </ResponsiveContainer>
       <h2>Where could an investment be after one year?</h2>
