@@ -43,7 +43,7 @@ function Login({ onLogin }) {
 
   return (
     <main className="login">
-      <h1>FinAura</h1>
+      <h1>Trading Guild</h1>
       <p>See the risk behind every return. Explore 113 Indian stocks and practise with virtual money.</p>
       <form onSubmit={submit}>
         <h2>{isNew ? "Create your account" : "Welcome back"}</h2>
@@ -329,7 +329,7 @@ export default function App() {
   return (
     <main>
       <header>
-        <h1>FinAura</h1>
+        <h1>Trading Guild</h1>
         <p>Smart portfolio risk, return and investment analytics</p>
       </header>
       <nav>
