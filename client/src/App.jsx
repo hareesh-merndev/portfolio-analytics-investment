@@ -24,25 +24,40 @@ const inr = (v) => `₹${Math.round(v).toLocaleString("en-IN")}`;
 const COLORS = ["#5eead4", "#a78bfa", "#fcd34d", "#fb7185", "#7dd3fc"];
 
 function Login({ onLogin }) {
+  const [isNew, setIsNew] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
-  const go = async (path) => {
-    try { onLogin((await call(`${NODE}/${path}`, { body: { email, password } })).token); }
-    catch (e) { setError(e.message); }
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (isNew && password !== confirm) return setError("The two passwords do not match.");
+    setError(""); setBusy(true);
+    try {
+      const path = isNew ? "register" : "login";
+      onLogin((await call(`${NODE}/${path}`, { body: { email, password } })).token);
+    } catch (err) { setError(err.message); setBusy(false); }
   };
+
   return (
     <main className="login">
-      <h1>See the risk behind the return</h1>
-      <p>Historical analysis of 113 Indian stocks. Practice with virtual money.</p>
-      <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input type="password" placeholder="Password (8+ characters)" value={password}
-             onChange={(e) => setPassword(e.target.value)} />
-      <div className="row">
-        <button onClick={() => go("login")}>Log in</button>
-        <button className="plain" onClick={() => go("register")}>Create account</button>
-      </div>
-      {error && <p className="error">{error}</p>}
+      <h1>FinAura</h1>
+      <p>See the risk behind every return. Explore 113 Indian stocks and practise with virtual money.</p>
+      <form onSubmit={submit}>
+        <h2>{isNew ? "Create your account" : "Welcome back"}</h2>
+        <input type="email" placeholder="Email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <input type="password" placeholder="Password (8+ characters)" required minLength={8}
+               value={password} onChange={(e) => setPassword(e.target.value)} />
+        {isNew && <input type="password" placeholder="Confirm password" required
+                         value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
+        <button disabled={busy}>{busy ? "Please wait…" : isNew ? "Create account" : "Log in"}</button>
+        <button type="button" className="plain" onClick={() => { setIsNew(!isNew); setError(""); setConfirm(""); }}>
+          {isNew ? "I already have an account" : "Create a new account"}
+        </button>
+        {error && <p className="error">{error}</p>}
+      </form>
     </main>
   );
 }
